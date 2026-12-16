@@ -99,7 +99,7 @@
              d (if (= from to)
                  (layout/self-loop-path (positions from) {:gap gap})
                  (layout/arrow-path (positions from) (positions to)
-                                    {:gap gap :bend (if two-way? 14 0)}))]
+                                    {:gap gap :bend (if two-way? 18 0)}))]
          (when d
            ^{:key (str (label from) "->" (label to))}
            [:path {:class (if on? "edge on" "edge")

@@ -17,14 +17,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -52,9 +52,6 @@ jobs:
 
       - name: Smoke test in headless Chrome
         run: scripts/smoke-test.sh
-
-      - name: Screenshots (temporary)
-        run: scripts/screenshots.sh
 
       - uses: actions/upload-pages-artifact@v3
         with:
