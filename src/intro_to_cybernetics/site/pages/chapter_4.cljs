@@ -49,7 +49,7 @@
      [diagrams/kinematic-graph (assoc graph
                                       :id "whole-machine"
                                       :label fmt/machine-state
-                                      :gap 19
+                                      :gap 24
                                       :active state
                                       :path-edges path-edges
                                       :on-select #(rf/dispatch [::events/machine-start %]))]

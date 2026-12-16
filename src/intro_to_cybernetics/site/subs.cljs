@@ -97,7 +97,7 @@
 (def ^:private machine-graph
   (delay
     (assoc (layout/layout c4/kinematic-graph
-                          {:columns 2 :cycle-radius 38 :level-step 58 :margin 34 :gap 20})
+                          {:columns 2 :cycle-radius 62 :level-step 78 :margin 40 :gap 24})
            :graph c4/kinematic-graph)))
 
 (rf/reg-sub

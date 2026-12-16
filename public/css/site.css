@@ -87,6 +87,7 @@ ol.contents li {
 
 .math-display {
   width: 55%;
+  font-size: 1.4rem;
   margin: 1.2rem 0;
   overflow-x: auto;
 }
@@ -336,7 +337,7 @@ svg.kinematic marker .arrow-on {
 }
 
 svg.kinematic .state-label {
-  font-size: 15px;
+  font-size: 16px;
   font-style: italic;
   fill: var(--ink);
 }
