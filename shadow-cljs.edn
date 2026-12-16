@@ -1,0 +1,19 @@
+;; shadow-cljs configuration
+{:source-paths ["src" "test"]
+
+ :dependencies [[reagent/reagent "2.0.1"]
+                [re-frame/re-frame "1.4.7"]]
+
+ :dev-http {8280 "public"}
+
+ :builds
+ {:app  {:target     :browser
+         :output-dir "public/js"
+         :asset-path "js"
+         :modules    {:main {:init-fn intro-to-cybernetics.site.core/init}}}
+
+  ;; The shared .cljc tests, run under Node: npx shadow-cljs compile test
+  :test {:target    :node-test
+         :output-to "out/node-tests.js"
+         :ns-regexp "-test$"
+         :autorun   true}}}

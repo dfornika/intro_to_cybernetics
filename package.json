@@ -1,0 +1,20 @@
+{
+  "name": "intro-to-cybernetics",
+  "private": true,
+  "description": "A companion site and study guide for W. Ross Ashby's An Introduction to Cybernetics",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "dev": "npm run assets && shadow-cljs watch app",
+    "test": "shadow-cljs compile test",
+    "release": "npm run assets && shadow-cljs release app"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tufte-css": "1.9.0"
+  },
+  "devDependencies": {
+    "shadow-cljs": "3.6.0"
+  }
+}

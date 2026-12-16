@@ -1,0 +1,7 @@
+node_modules/
+.shadow-cljs/
+.cpcache/
+.nrepl-port
+out/
+public/js/
+public/vendor/

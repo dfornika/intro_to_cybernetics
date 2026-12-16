@@ -1,1 +1,6 @@
-{}
+{:paths ["src"]
+ :deps  {org.clojure/clojure {:mvn/version "1.12.8"}}
+ :aliases
+ {;; JVM tests for the shared .cljc code: clojure -M:test
+  :test {:extra-paths ["test"]
+         :main-opts   ["-m" "intro-to-cybernetics.test-runner"]}}}
