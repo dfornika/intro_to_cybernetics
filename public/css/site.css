@@ -434,13 +434,28 @@ table.matrix td.plus {
 
 .properties .small {
   width: 16rem;
+  line-height: 1.5;
 }
+
+/* tufte.css restarts sidenote numbers in every section; number them
+   through the whole page instead. */
+article { counter-reset: sidenote-counter; }
+article section { counter-reset: none; }
 
 .yes { color: var(--accent); }
 .no { color: var(--faint); }
 
+.question {
+  width: 55%;
+}
+
 .question p {
+  width: 100%;
   margin-bottom: 0.2rem;
+}
+
+.question details {
+  width: 100%;
 }
 
 .question details {
@@ -464,6 +479,7 @@ table.matrix td.plus {
   .controls,
   details,
   .tables,
+  .question,
   footer.site-footer,
   ol.contents {
     width: 100%;

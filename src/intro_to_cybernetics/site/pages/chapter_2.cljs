@@ -172,8 +172,10 @@
   [b]
   (cond (zero? b) "" (neg? b) (str " - " (- b)) :else (str " + " b)))
 
-(defn- rule-tex [lhs a var b]
-  (str lhs " = " (case a 1 "" -1 "-" (str a)) var (signed b)))
+(defn- rule-tex
+  "lhs = a·var + b, written the way a person would, with the = aligned."
+  [lhs a var b]
+  (str lhs " &= " (case a 1 "" -1 "-" (str a)) var (signed b)))
 
 (defn- elimination []
   (let [inputs @(rf/subscribe [::subs/c2-linear-inputs])
@@ -194,9 +196,11 @@
        [:input {:type "range" :min 1 :max 8 :value k
                 :on-change #(rf/dispatch [::events/c2-set-linear :k (js/parseInt (.. % -target -value))])}]
        [:span.readout k]]]
-     [math/display (str (rule-tex "T\\colon\\ n'" a "n" b)
-                        "\\qquad\\Longrightarrow\\qquad "
-                        (rule-tex (str "T^{" k "}\\colon\\ m'") ak "m" bk))]
+     [math/display (str "\\begin{aligned}"
+                        (rule-tex "T\\colon\\ n'" a "n" b)
+                        "\\\\ "
+                        (rule-tex (str "T^{" k "}\\colon\\ m'") ak "m" bk)
+                        "\\end{aligned}")]
      [:p.small "Check, starting at 5: applying T " k (if (= k 1) " time" " times") " goes "
       (str/join " → " check)
       ", and the eliminated rule gives " (+ (* ak 5) bk) " in one go."]]))
@@ -226,7 +230,8 @@
     [:figure
      [:div.tables
       [editable-table "T" :t t]
-      [editable-table "U" :u u]
+      [editable-table "U" :u u]]
+     [:div.tables
       [small-table "UT\\ (T\\text{ first})" ut]
       [small-table "TU\\ (U\\text{ first})" tu]]
      [:p.small (if (= ut tu)

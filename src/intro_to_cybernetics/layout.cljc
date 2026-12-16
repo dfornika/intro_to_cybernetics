@@ -64,11 +64,15 @@
         angle-of (fn [i] (+ Math/PI (* tau (/ i n))))
         sector (if (= n 1) tau (/ tau n))]
     (reduce (fn [positions [i state]]
-              (let [angle (angle-of i)]
+              (let [angle (angle-of i)
+                    ;; A state that goes to itself has its loop drawn above
+                    ;; it, so its trees fan out over the other three
+                    ;; quarters (SVG's y axis points down, so up is -π/2).
+                    [a0 a1] (if (= n 1)
+                              [(- (/ Math/PI 4)) (* 5 (/ Math/PI 4))]
+                              [(- angle (/ sector 2)) (+ angle (/ sector 2))])]
                 (place-tree (assoc positions state (polar ring-radius angle))
-                            preds cycle-set state 1
-                            (- angle (/ sector 2)) (+ angle (/ sector 2))
-                            opts)))
+                            preds cycle-set state 1 a0 a1 opts)))
             {}
             (map-indexed vector cycle))))
 
