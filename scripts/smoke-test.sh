@@ -14,12 +14,19 @@ chrome=$(command -v google-chrome || command -v chromium || command -v chromium-
 check() {
   local page=$1; shift
   local dom
+  local log=/tmp/chrome-$RANDOM.log
   dom=$("$chrome" --headless=new --disable-gpu --no-sandbox \
-          --virtual-time-budget=5000 --dump-dom "http://localhost:8765/#/$page" 2>/dev/null)
+          --enable-logging=stderr --v=0 \
+          --virtual-time-budget=5000 --dump-dom "http://localhost:8765/#/$page" 2>"$log")
   for text in "$@"; do
     if ! grep -qF -- "$text" <<<"$dom"; then
       echo "Missing \"$text\" on #/$page. Page started with:"
       head -c 3000 <<<"$dom"
+      echo
+      echo "Math elements:"
+      grep -oE 'class="math[^"]*"[^>]*>.{0,200}' <<<"$dom" | head -5 || true
+      echo "Browser console:"
+      grep -i 'console' "$log" | head -20 || true
       exit 1
     fi
   done
