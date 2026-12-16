@@ -53,6 +53,14 @@ jobs:
       - name: Smoke test in headless Chrome
         run: scripts/smoke-test.sh
 
+      - name: Temporary screenshots
+        run: |
+          cd public && (python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 1
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --window-size=1400,6400 --virtual-time-budget=5000 \
+            --screenshot=/tmp/c2.png "http://localhost:8766/#/chapter-2"
+          echo "BEGIN-PNG"; base64 -w0 /tmp/c2.png; echo; echo "END-PNG"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
