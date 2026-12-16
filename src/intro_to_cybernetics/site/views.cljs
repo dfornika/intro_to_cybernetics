@@ -3,6 +3,7 @@
             [intro-to-cybernetics.site.routes :as routes]
             [intro-to-cybernetics.site.subs :as subs]
             [intro-to-cybernetics.site.pages.home :as home]
+            [intro-to-cybernetics.site.pages.chapter-2 :as chapter-2]
             [intro-to-cybernetics.site.pages.chapter-3 :as chapter-3]
             [intro-to-cybernetics.site.pages.chapter-4 :as chapter-4]))
 
@@ -19,6 +20,7 @@
     [:<>
      [nav page]
      (case page
+       :chapter-2 [chapter-2/page]
        :chapter-3 [chapter-3/page]
        :chapter-4 [chapter-4/page]
        [home/page])

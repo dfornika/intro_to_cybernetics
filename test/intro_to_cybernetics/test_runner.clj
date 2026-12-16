@@ -2,6 +2,7 @@
   "Runs the JVM tests: `clojure -M:test`."
   (:require [clojure.test :as t]
             intro-to-cybernetics.core-test
+            intro-to-cybernetics.chapter-02-test
             intro-to-cybernetics.chapter-03-test
             intro-to-cybernetics.chapter-04-test
             intro-to-cybernetics.layout-test))

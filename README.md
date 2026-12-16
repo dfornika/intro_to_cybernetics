@@ -14,7 +14,7 @@ with diagrams and typeset math.
 src/intro_to_cybernetics/
   core.cljc          trajectories, kinematic graphs, orbits, basins
   layout.cljc        geometry for drawing kinematic graphs (pure, testable)
-  chapter_02.cljc    (empty for now)
+  chapter_02.cljc    transformations: closure, powers, products, kinematic graphs
   chapter_03.cljc    vector exercises, plus their descriptions for the site
   chapter_04.cljc    coupling two machines (S.4/7)
   site/              the ClojureScript front end

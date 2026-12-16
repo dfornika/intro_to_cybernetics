@@ -4,6 +4,7 @@
 
 (def pages
   [{:id :home      :path ""          :nav "Contents"}
+   {:id :chapter-2 :path "chapter-2" :nav "2. Change"}
    {:id :chapter-3 :path "chapter-3" :nav "3. The Determinate Machine"}
    {:id :chapter-4 :path "chapter-4" :nav "4. The Machine with Input"}])
 

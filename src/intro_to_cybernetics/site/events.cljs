@@ -13,6 +13,7 @@
   to replay."
   (:require [re-frame.core :as rf]
             [intro-to-cybernetics.site.db :as db]
+            [intro-to-cybernetics.chapter-02 :as c2]
             [intro-to-cybernetics.chapter-03 :as c3]
             [intro-to-cybernetics.chapter-04 :as c4]))
 
@@ -44,6 +45,52 @@
      {}
      {:db (assoc db :page page)
       :fx [[::scroll-to-top]]})))
+
+;; ---------------------------------------------------------------------
+;; Chapter 2: transformations
+
+(def chapter-2-presets
+  "Starting points for the workbench, by name."
+  {:ashby     c2/ex-2-17-U
+   :identity  {:A :A, :B :B, :C :C, :D :D, :E :E}
+   :cycle     {:A :B, :B :C, :C :D, :D :E, :E :A}
+   :two-cycles {:A :B, :B :A, :C :D, :D :C, :E :E}
+   :unclosed  {:A :B, :B :C, :C :D, :D :E, :E :X}})
+
+(rf/reg-event-db
+ ::c2-set-transform
+ (fn [db [_ operand transform]]
+   (assoc-in db [:chapter-2 :t operand] transform)))
+
+(rf/reg-event-db
+ ::c2-preset
+ (fn [db [_ preset]]
+   (assoc-in db [:chapter-2 :t] (chapter-2-presets preset))))
+
+(rf/reg-event-db
+ ::c2-set-power
+ (fn [db [_ n]]
+   (assoc-in db [:chapter-2 :power] n)))
+
+(rf/reg-event-db
+ ::c2-start
+ (fn [db [_ state]]
+   (assoc-in db [:chapter-2 :start] state)))
+
+(rf/reg-event-db
+ ::c2-set-code
+ (fn [db [_ k v]]
+   (assoc-in db [:chapter-2 :code k] v)))
+
+(rf/reg-event-db
+ ::c2-set-linear
+ (fn [db [_ k v]]
+   (assoc-in db [:chapter-2 :linear k] v)))
+
+(rf/reg-event-db
+ ::c2-set-product
+ (fn [db [_ which operand transform]]
+   (assoc-in db [:chapter-2 :product which operand] transform)))
 
 ;; ---------------------------------------------------------------------
 ;; Chapter 3: the vector exercises
