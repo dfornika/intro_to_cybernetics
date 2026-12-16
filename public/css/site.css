@@ -371,6 +371,106 @@ svg.kinematic .state.active .state-label {
   font-style: italic;
 }
 
+/* ---- Chapter 2 ---- */
+
+select {
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0.1rem;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.controls.transform-row {
+  gap: 0.6rem 1.1rem;
+}
+
+.code-output {
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+  font-variant: small-caps;
+  margin: 0.4rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+table.matrix td {
+  color: var(--faint);
+  text-align: center;
+}
+
+table.matrix td.plus {
+  color: var(--accent);
+}
+
+.properties {
+  font-size: 1.2rem;
+}
+
+.properties .caption {
+  font-style: italic;
+  color: var(--faint);
+  margin: 0.8rem 0 0.3rem;
+  width: auto;
+}
+
+.properties ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: auto;
+}
+
+.properties li {
+  font-size: 1.2rem;
+}
+
+.properties .small {
+  width: 16rem;
+  line-height: 1.5;
+}
+
+/* tufte.css restarts sidenote numbers in every section; number them
+   through the whole page instead. */
+article { counter-reset: sidenote-counter; }
+article section { counter-reset: none; }
+
+.yes { color: var(--accent); }
+.no { color: var(--faint); }
+
+.question {
+  width: 55%;
+}
+
+.question p {
+  width: 100%;
+  margin-bottom: 0.2rem;
+}
+
+.question details {
+  width: 100%;
+}
+
+.question details {
+  margin: 0 0 1.2rem;
+}
+
+.question details p {
+  font-size: 1.2rem;
+  width: 100%;
+}
+
+.question-number {
+  font-variant-numeric: lining-nums;
+}
+
 /* ---- Narrow screens: follow tufte.css and use the full width ---- */
 
 @media (max-width: 760px) {
@@ -379,6 +479,7 @@ svg.kinematic .state.active .state-label {
   .controls,
   details,
   .tables,
+  .question,
   footer.site-footer,
   ol.contents {
     width: 100%;

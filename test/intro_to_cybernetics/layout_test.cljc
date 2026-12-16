@@ -24,3 +24,12 @@
     (is (> (:height two-cols) (:height one-row)))
     (is (every? (fn [[x y]] (and (<= 0 x (:width two-cols)) (<= 0 y (:height two-cols))))
                 (vals (:positions two-cols))))))
+
+(deftest fixed-point-test
+  (testing "nothing is drawn straight above a state that goes to itself,
+            where its loop goes"
+    (let [graph {:A :D, :B :A, :C :E, :D :D, :E :D}
+          {:keys [positions]} (layout/layout graph)
+          [xd yd] (positions :D)]
+      (is (not-any? (fn [[x y]] (< (- y yd) (- (Math/abs (double (- x xd))))))
+                    (vals (dissoc positions :D)))))))

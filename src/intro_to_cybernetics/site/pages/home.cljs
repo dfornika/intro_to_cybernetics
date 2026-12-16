@@ -5,7 +5,7 @@
 (def ^:private parts
   [{:title "Part One: Mechanism"
     :chapters [[1 "What is New"]
-               [2 "Change"]
+               [2 "Change" :chapter-2]
                [3 "The Determinate Machine" :chapter-3]
                [4 "The Machine with Input" :chapter-4]
                [5 "Stability"]
@@ -40,7 +40,12 @@
      [:em "transformation"]
      " that takes each state to a next state. Machines, stability, black
       boxes, variety and regulation all grow out of applying transformations
-      over and over, so the early chapters reward going slowly."]]
+      over and over, so the early chapters reward going slowly."]
+    [:p "Read the book alongside. A "
+     [:a {:href "https://pespmc1.vub.ac.be/ASHBBOOK.html"} "free copy"]
+     " is online at Principia Cybernetica, with the permission of Ashby’s
+      estate. These pages explain in their own words and cite sections like
+      S.2/4, so they work best with the book open."]]
    [:section
     [:h2 "Contents"]
     (for [{:keys [title chapters]} parts]

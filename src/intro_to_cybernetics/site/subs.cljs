@@ -12,6 +12,7 @@
   (:require [re-frame.core :as rf]
             [intro-to-cybernetics.core :as core]
             [intro-to-cybernetics.layout :as layout]
+            [intro-to-cybernetics.chapter-02 :as c2]
             [intro-to-cybernetics.chapter-03 :as c3]
             [intro-to-cybernetics.chapter-04 :as c4]))
 
@@ -20,9 +21,89 @@
 
 (rf/reg-sub ::page (fn [db _] (:page db)))
 
+(rf/reg-sub ::chapter-2 (fn [db _] (:chapter-2 db)))
+
 (rf/reg-sub ::chapter-3 (fn [db _] (:chapter-3 db)))
 
 (rf/reg-sub ::chapter-4 (fn [db _] (:chapter-4 db)))
+
+;; ---------------------------------------------------------------------
+;; Chapter 2
+
+(rf/reg-sub ::c2-t :<- [::chapter-2] (fn [c _] (:t c)))
+(rf/reg-sub ::c2-power :<- [::chapter-2] (fn [c _] (:power c)))
+(rf/reg-sub ::c2-code :<- [::chapter-2] (fn [c _] (:code c)))
+(rf/reg-sub ::c2-linear-inputs :<- [::chapter-2] (fn [c _] (:linear c)))
+(rf/reg-sub ::c2-product-inputs :<- [::chapter-2] (fn [c _] (:product c)))
+
+(rf/reg-sub
+ ::c2-properties
+ :<- [::c2-t]
+ (fn [t _]
+   {:closed?   (c2/closed? t)
+    :strays    (c2/strays t)
+    :one-one?  (c2/one-one? t)
+    :identity? (c2/identity? t)
+    :period    (c2/period t)}))
+
+(rf/reg-sub
+ ::c2-matrix
+ :<- [::c2-t]
+ (fn [t _] (c2/matrix t)))
+
+(rf/reg-sub
+ ::c2-powered
+ :<- [::c2-t]
+ :<- [::c2-power]
+ (fn [[t n] _] (c2/power t n)))
+
+(rf/reg-sub
+ ::c2-start
+ :<- [::chapter-2]
+ :<- [::c2-t]
+ (fn [[{:keys [start]} t] _]
+   (if (contains? t start) start (first (c2/operands t)))))
+
+(rf/reg-sub
+ ::c2-graph
+ :<- [::c2-t]
+ (fn [t _]
+   (when-let [graph (c2/kinematic-graph t)]
+     (assoc (layout/layout graph {:cycle-radius 70 :level-step 80 :margin 40 :gap 18})
+            :graph graph))))
+
+(rf/reg-sub
+ ::c2-orbit
+ :<- [::c2-t]
+ :<- [::c2-start]
+ (fn [[t start] _]
+   (when (c2/closed? t)
+     (let [{:keys [transient cycle]} (core/orbit t start)]
+       {:states (concat transient cycle [(first cycle)])
+        :edges  (let [path (concat transient cycle [(first cycle)])]
+                  (set (map vector path (rest path))))}))))
+
+(defn- parse-int [text]
+  (let [x (js/parseInt text 10)]
+    (when-not (js/isNaN x) x)))
+
+(rf/reg-sub
+ ::c2-linear
+ :<- [::c2-linear-inputs]
+ (fn [{:keys [a b k]} _]
+   (let [a (or (parse-int a) 2)
+         b (or (parse-int b) -3)]
+     {:a a :b b :k k
+      :power (c2/linear-power a b k)
+      :check (core/trajectory (c2/linear-rule a b) 5 k)})))
+
+(rf/reg-sub
+ ::c2-products
+ :<- [::c2-product-inputs]
+ (fn [{:keys [t u]} _]
+   {:t t :u u
+    :ut (c2/product u t)
+    :tu (c2/product t u)}))
 
 ;; ---------------------------------------------------------------------
 ;; Chapter 3
