@@ -53,6 +53,9 @@ jobs:
       - name: Smoke test in headless Chrome
         run: scripts/smoke-test.sh
 
+      - name: Screenshots (temporary)
+        run: scripts/screenshots.sh
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
