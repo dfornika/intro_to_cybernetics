@@ -6,12 +6,8 @@
             [intro-to-cybernetics.site.subs :as subs]
             [intro-to-cybernetics.site.components.math :as math]
             [intro-to-cybernetics.site.components.tufte :as tufte]
-            [intro-to-cybernetics.site.components.diagrams :as diagrams]))
-
-(def free-copy
-  "The free online copy, hosted by Principia Cybernetica with the
-  permission of Ashby's estate."
-  "https://pespmc1.vub.ac.be/ASHBBOOK.html")
+            [intro-to-cybernetics.site.components.diagrams :as diagrams]
+            [intro-to-cybernetics.site.components.lesson :as lesson]))
 
 (def ^:private workbench-operands [:A :B :C :D :E])
 
@@ -270,17 +266,6 @@
     :a "No single answer. The interesting part is what you had to leave out
         to make it a transformation at all."}])
 
-(defn- study-questions []
-  [:section
-   [:h2 "For the study group"]
-   [:p "Have a go before opening the answers. The best test of a section is
-        explaining it back in your own words."]
-   (for [[i {:keys [q a]}] (map-indexed vector questions)]
-     ^{:key i}
-     [:div.question
-      [:p [:span.question-number (str (inc i) ". ")] q]
-      [:details [:summary "One way to see it"] [:p a]]])])
-
 ;; ---------------------------------------------------------------------
 ;; The page
 
@@ -296,7 +281,7 @@
       another, and we watch it in discrete steps (S.2/1)."
      [tufte/sidenote "sn-reading"
       "Read alongside sections 2/1 to 2/17. A free copy of the book is "
-      [:a {:href free-copy} "online at Principia Cybernetica"]
+      [:a {:href lesson/free-copy} "online at Principia Cybernetica"]
       ", with the permission of Ashby’s estate. This page explains in its own
        words and cites sections like S.2/4."]
      " His vocabulary for one step is worth learning early, because the rest
@@ -397,4 +382,4 @@
      ". Change the workbench above and the graph redraws: “two cycles” gives
       three separate basins."]]
 
-   [study-questions]])
+   [lesson/study-questions questions]])

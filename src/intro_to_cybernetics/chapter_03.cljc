@@ -283,3 +283,39 @@
 
 (def exercises-by-id
   (into {} (map (juxt :id identity)) exercises))
+
+;; ---------------------------------------------------------------------
+;; S.3/11: what is a "system"?
+;;
+;; Ashby's point with the pendulum: watch its angle alone and the
+;; behaviour isn't single-valued, because the same angle is followed by
+;; different angles depending on which way it is swinging. Add the
+;; velocity to the state and every state has one next state again.
+;;
+;; This is a toy of our own, not Ashby's numbers: a discrete swing on
+;; whole numbers, v' = v - x then x' = x + v', which simplifies to
+;;   x' = v,  v' = v - x
+;; and goes round a cycle of six steps.
+
+(defn swing
+  "One step of the toy pendulum. State is [angle velocity]."
+  [[x v]]
+  [v (- v x)])
+
+(defn swing-trajectory
+  "The pendulum let go at `angle`, at rest, for `steps` steps."
+  [angle steps]
+  (core/trajectory swing [angle 0] steps))
+
+(defn observed-transitions
+  "From a trajectory, every transition seen when only `view` of each state
+  is recorded: {seen-state #{next seen-states}}."
+  [view trajectory]
+  (reduce (fn [m [a b]] (update m (view a) (fnil conj #{}) (view b)))
+          (sorted-map)
+          (map vector trajectory (rest trajectory))))
+
+(defn single-valued-record?
+  "True when every recorded state was always followed by the same one."
+  [transitions]
+  (every? #(= 1 (count %)) (vals transitions)))

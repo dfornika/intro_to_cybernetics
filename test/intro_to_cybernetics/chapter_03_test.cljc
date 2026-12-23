@@ -57,3 +57,15 @@
       (is (= (count initial) (count (transform initial))))
       (is (pos? steps))))
   (is (= (count c3/exercises) (count c3/exercises-by-id))))
+
+(deftest swing-test
+  (testing "the toy pendulum comes back after six steps"
+    (is (= [[3 0] [0 -3] [-3 -3] [-3 0] [0 3] [3 3] [3 0]]
+           (c3/swing-trajectory 3 6))))
+  (testing "S.3/11: the angle alone isn't single-valued, angle and velocity are"
+    (let [traj (c3/swing-trajectory 3 12)
+          by-angle (c3/observed-transitions first traj)
+          by-state (c3/observed-transitions identity traj)]
+      (is (= #{0 3} (by-angle 3)))
+      (is (not (c3/single-valued-record? by-angle)))
+      (is (c3/single-valued-record? by-state)))))

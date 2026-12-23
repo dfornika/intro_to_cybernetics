@@ -471,6 +471,17 @@ article section { counter-reset: none; }
   font-variant-numeric: lining-nums;
 }
 
+/* ---- Chapter 3 ---- */
+
+p.record {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+table.transitions tr.conflict td {
+  color: var(--accent);
+}
+
 /* ---- Narrow screens: follow tufte.css and use the full width ---- */
 
 @media (max-width: 760px) {

@@ -25,8 +25,11 @@
    ;; Chapter 3: which exercise is open, and anything the reader has typed.
    ;; :inputs holds, per exercise id, {:texts ["30" "34"] :steps 5}. An
    ;; exercise with no entry shows its defaults from chapter-03/exercises.
+   ;; :swing is the toy pendulum of S.3/11: where it's let go from, and
+   ;; whether the record keeps its velocity as well as its angle.
    :chapter-3 {:selected :ex-08
-               :inputs   {}}
+               :inputs   {}
+               :swing    {:angle 3 :velocity? false}}
 
    ;; Chapter 4: the coupled machine the reader is stepping through.
    :chapter-4 {:history [[:a :j]]}})
