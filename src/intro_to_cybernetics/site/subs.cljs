@@ -223,12 +223,13 @@
  :<- [::machine-z]
  (fn [z _] (c4/whole-machine-graph z)))
 
-;; Laid out again only when the coupling changes.
+;; Laid out again only when the coupling or the number of columns
+;; changes: [::machine-graph 2] for two basins side by side, 1 for a phone.
 (rf/reg-sub
  ::machine-graph
  :<- [::machine-kinematic-graph]
- (fn [graph _]
-   (assoc (layout/layout graph {:columns 2 :cycle-radius 62 :level-step 78 :margin 40 :gap 24})
+ (fn [graph [_ columns]]
+   (assoc (layout/layout graph {:columns (or columns 2) :cycle-radius 62 :level-step 78 :margin 40 :gap 24})
           :graph graph)))
 
 (rf/reg-sub

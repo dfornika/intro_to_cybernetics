@@ -118,9 +118,17 @@
      longest-transient
      " states before one repeats (S.4/5)."]))
 
+(defn- narrow-screen?
+  "True on a phone-sized screen, where tufte.css drops the margin. Read
+  when the figure is drawn, so turning the phone needs a redraw to show."
+  []
+  (.-matches (.matchMedia js/window "(max-width: 760px)")))
+
 (defn- machine-figure []
   (let [z @(rf/subscribe [::subs/machine-z])
-        graph @(rf/subscribe [::subs/machine-graph])
+        ;; Twelve states two basins wide shrink to unreadable labels on a
+        ;; phone, so stack the basins there instead.
+        graph @(rf/subscribe [::subs/machine-graph (if (narrow-screen?) 1 2)])
         history @(rf/subscribe [::subs/machine-history])
         state @(rf/subscribe [::subs/machine-state])
         path-edges @(rf/subscribe [::subs/machine-path-edges])]
