@@ -35,5 +35,5 @@ check() {
 
 check ""          "Contents" "The Machine with Input"
 check "chapter-2" "Try it: the letter code" 'class="katex"' "IBM" "<marker" "For the study group"
-check "chapter-3" "Charles and David" 'class="katex"' "<polyline"
+check "chapter-3" "Charles and David" 'class="katex"' "<polyline" "what is a system" "For the study group"
 check "chapter-4" "All twelve states" 'class="katex"' "(a, j)" "<marker"

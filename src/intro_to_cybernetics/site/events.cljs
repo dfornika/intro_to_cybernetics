@@ -132,6 +132,11 @@
  (fn [db [_ exercise-id]]
    (update-in db [:chapter-3 :inputs] dissoc exercise-id)))
 
+(rf/reg-event-db
+ ::set-swing
+ (fn [db [_ k v]]
+   (assoc-in db [:chapter-3 :swing k] v)))
+
 ;; ---------------------------------------------------------------------
 ;; Chapter 4: stepping the coupled machine
 

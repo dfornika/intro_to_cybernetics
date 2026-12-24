@@ -160,6 +160,21 @@
        (assoc (layout/layout graph {:cycle-radius 110 :margin 50})
               :graph graph)))))
 
+(rf/reg-sub
+ ::swing
+ :<- [::chapter-3]
+ (fn [chapter-3 _] (:swing chapter-3)))
+
+(rf/reg-sub
+ ::swing-record
+ :<- [::swing]
+ (fn [{:keys [angle velocity?]} _]
+   (let [trajectory (c3/swing-trajectory angle 12)
+         transitions (c3/observed-transitions (if velocity? identity first) trajectory)]
+     {:trajectory  trajectory
+      :transitions transitions
+      :single?     (c3/single-valued-record? transitions)})))
+
 ;; ---------------------------------------------------------------------
 ;; Chapter 4
 
