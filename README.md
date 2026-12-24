@@ -16,7 +16,7 @@ src/intro_to_cybernetics/
   layout.cljc        geometry for drawing kinematic graphs (pure, testable)
   chapter_02.cljc    transformations: closure, powers, products, kinematic graphs
   chapter_03.cljc    vector exercises, plus their descriptions for the site
-  chapter_04.cljc    coupling two machines (S.4/7)
+  chapter_04.cljc    machines with input (S.4/1), coupling two machines (S.4/7)
   site/              the ClojureScript front end
     core.cljs        start-up and hash routing
     db.cljs          shape of re-frame's app-db

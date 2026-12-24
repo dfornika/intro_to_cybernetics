@@ -176,7 +176,37 @@
       :single?     (c3/single-valued-record? transitions)})))
 
 ;; ---------------------------------------------------------------------
-;; Chapter 4
+;; Chapter 4: R on its own, with its switch
+
+(rf/reg-sub ::switch :<- [::chapter-4] (fn [c _] (:switch c)))
+
+(rf/reg-sub ::switch-alpha :<- [::switch] (fn [s _] (:alpha s)))
+
+(rf/reg-sub
+ ::switch-run
+ :<- [::switch]
+ (fn [{:keys [start inputs alpha]} _]
+   (let [states (c4/run-inputs start inputs)
+         steps (map vector states (rest states) inputs)]
+     {:states     states
+      :inputs     inputs
+      :state      (peek states)
+      ;; Only the arrows of the graph on show: those taken with the
+      ;; switch where it is now.
+      :path-edges (set (keep (fn [[from to a]] (when (= a alpha) [from to])) steps))})))
+
+(rf/reg-sub
+ ::switch-graph
+ :<- [::switch-alpha]
+ (fn [alpha _]
+   (let [graph (c4/r-graph alpha)]
+     (assoc (layout/layout graph {:cycle-radius 50 :level-step 70 :margin 34 :gap 30})
+            :graph graph))))
+
+;; ---------------------------------------------------------------------
+;; Chapter 4: the coupled machine
+
+(rf/reg-sub ::machine-z :<- [::chapter-4] (fn [c _] (:z c)))
 
 (rf/reg-sub
  ::machine-history
@@ -188,17 +218,27 @@
  :<- [::machine-history]
  (fn [history _] (peek history)))
 
-;; The drawing of the whole machine never changes, so it is worked out
-;; once, the first time anyone asks for it.
-(def ^:private machine-graph
-  (delay
-    (assoc (layout/layout c4/kinematic-graph
-                          {:columns 2 :cycle-radius 62 :level-step 78 :margin 40 :gap 24})
-           :graph c4/kinematic-graph)))
+(rf/reg-sub
+ ::machine-kinematic-graph
+ :<- [::machine-z]
+ (fn [z _] (c4/whole-machine-graph z)))
 
+;; Laid out again only when the coupling changes.
 (rf/reg-sub
  ::machine-graph
- (fn [_ _] @machine-graph))
+ :<- [::machine-kinematic-graph]
+ (fn [graph _]
+   (assoc (layout/layout graph {:columns 2 :cycle-radius 62 :level-step 78 :margin 40 :gap 24})
+          :graph graph)))
+
+(rf/reg-sub
+ ::machine-summary
+ :<- [::machine-kinematic-graph]
+ :<- [::machine-z]
+ (fn [[graph z] _]
+   {:basins            (core/basins graph)
+    :longest-transient (c4/longest-transient graph)
+    :ashby?            (= z c4/z-coupling)}))
 
 (rf/reg-sub
  ::machine-path-edges
