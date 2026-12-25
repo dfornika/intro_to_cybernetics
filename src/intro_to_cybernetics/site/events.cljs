@@ -138,7 +138,33 @@
    (assoc-in db [:chapter-3 :swing k] v)))
 
 ;; ---------------------------------------------------------------------
-;; Chapter 4: stepping the coupled machine
+;; Chapter 4: R on its own, with its switch (S.4/1)
+
+(def max-switch-steps
+  "How many steps the switch record keeps."
+  30)
+
+(rf/reg-event-db
+ ::switch-start
+ (fn [db [_ state]]
+   (update-in db [:chapter-4 :switch] assoc :start state :inputs [])))
+
+(rf/reg-event-db
+ ::switch-set-alpha
+ (fn [db [_ alpha]]
+   (assoc-in db [:chapter-4 :switch :alpha] alpha)))
+
+(rf/reg-event-db
+ ::switch-step
+ (fn [db _]
+   (update-in db [:chapter-4 :switch]
+              (fn [{:keys [alpha inputs] :as switch}]
+                (if (< (count inputs) max-switch-steps)
+                  (update switch :inputs conj alpha)
+                  switch)))))
+
+;; ---------------------------------------------------------------------
+;; Chapter 4: stepping the coupled machine (S.4/7)
 
 (rf/reg-event-db
  ::machine-start
@@ -148,6 +174,24 @@
 (rf/reg-event-db
  ::machine-step
  (fn [db _]
-   (update-in db [:chapter-4 :history]
-              (fn [history]
-                (conj history (c4/transducer-Q (peek history)))))))
+   (let [z (get-in db [:chapter-4 :z])]
+     (update-in db [:chapter-4 :history]
+                (fn [history]
+                  (conj history (c4/coupled-step z (peek history))))))))
+
+;; Changing the coupling makes a different machine, so the steps taken so
+;; far no longer belong to it: start again from where the reader is now.
+(defn- set-coupling [db z]
+  (-> db
+      (assoc-in [:chapter-4 :z] z)
+      (update-in [:chapter-4 :history] (fn [history] [(peek history)]))))
+
+(rf/reg-event-db
+ ::machine-set-z
+ (fn [db [_ p-state alpha]]
+   (set-coupling db (assoc (get-in db [:chapter-4 :z]) p-state alpha))))
+
+(rf/reg-event-db
+ ::machine-reset-z
+ (fn [db _]
+   (set-coupling db c4/z-coupling)))

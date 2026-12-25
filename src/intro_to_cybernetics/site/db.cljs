@@ -31,5 +31,14 @@
                :inputs   {}
                :swing    {:angle 3 :velocity? false}}
 
-   ;; Chapter 4: the coupled machine the reader is stepping through.
-   :chapter-4 {:history [[:a :j]]}})
+   ;; Chapter 4.
+   ;;   :switch   R on its own, driven by hand: where it started, how the
+   ;;             switch is set now, and the parameter values used at each
+   ;;             step so far (S.4/1)
+   ;;   :z        the coupling, from P's states to R's parameter; starts
+   ;;             as Ashby's Z (S.4/7)
+   ;;   :history  the states of the whole machine the reader has stepped
+   ;;             through
+   :chapter-4 {:switch  {:start :c :alpha 1 :inputs []}
+               :z       {:i 2, :j 3, :k 2}
+               :history [[:a :j]]}})
